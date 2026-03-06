@@ -1,34 +1,49 @@
 # 🧠 Agent Skills
 
-A collection of reusable skills for AI coding agents (Amp, Claude Code, and compatible MCP clients).
+A collection of reusable skills for AI coding agents.
+
+Supports **Amp**, **Claude Code**, **Cursor**, **Codex**, **Gemini CLI**, **GitHub Copilot**, **Windsurf**, and [37 more agents](https://www.npmjs.com/package/skills#supported-agents).
 
 ## Installation
 
-Install any skill with a single command:
+### Via `npx skills` (Recommended)
 
 ```bash
-npx @anthropic-ai/agent-skills install <skill-name>
+# Install all skills
+npx skills add agents-skills/agents-skills
+
+# Install only the deepwiki skill
+npx skills add agents-skills/agents-skills --skill deepwiki
+
+# Install globally (available across all projects)
+npx skills add agents-skills/agents-skills --skill deepwiki -g
+
+# Install to specific agents
+npx skills add agents-skills/agents-skills --skill deepwiki -a amp -a claude-code
+
+# List available skills first
+npx skills add agents-skills/agents-skills --list
 ```
 
-Or manually copy the skill directory into your project:
+### Manual Install
 
 ```bash
-# Project-level
-cp -r skills/<skill-name> .agents/skills/<skill-name>
-
 # Global (all projects)
-cp -r skills/<skill-name> ~/.agents/skills/<skill-name>
+cp -r skills/deepwiki ~/.agents/skills/deepwiki
+
+# Project-level
+cp -r skills/deepwiki .agents/skills/deepwiki
 ```
 
 ## Available Skills
 
 | Skill | Description | MCP | Auth |
 |-------|-------------|-----|------|
-| [deepwiki](./skills/deepwiki) | AI-powered docs & Q&A for any public GitHub repo | ✅ Remote | None (free) |
+| [deepwiki](./skills/deepwiki) | AI-powered docs & Q&A for any public GitHub repo via [DeepWiki MCP](https://mcp.deepwiki.com) | ✅ Remote HTTP | None (free) |
 
 ## Skill Structure
 
-Each skill follows the standard agent skill format:
+Each skill follows the [Agent Skills specification](https://agentskills.io/):
 
 ```
 skills/<skill-name>/
@@ -43,14 +58,18 @@ skills/<skill-name>/
 3. Ensure `SKILL.md` has valid frontmatter (`name`, `description`)
 4. Submit a PR
 
-### Frontmatter Requirements
+### Create a new skill template
 
-```yaml
----
-name: my-skill        # lowercase, hyphens only, matches directory name
-description: "Does X when Y. Use for Z tasks."
----
+```bash
+npx skills init my-skill
 ```
+
+## Related
+
+- [Agent Skills Specification](https://agentskills.io/)
+- [Skills Directory](https://skills.sh/)
+- [`skills` CLI on npm](https://www.npmjs.com/package/skills)
+- [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills)
 
 ## License
 
